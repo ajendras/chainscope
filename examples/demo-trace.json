@@ -1,0 +1,191 @@
+{
+  "id": "crewai-research-001",
+  "framework": "crewai",
+  "name": "AI Agent Framework Analysis Crew",
+  "steps": [
+    {
+      "id": "step-01",
+      "type": "thought",
+      "title": "Define Research Objectives",
+      "content": "Identify the leading frameworks for building LLM agents in 2024",
+      "status": "success",
+      "latencyMs": 180
+    },
+    {
+      "id": "step-02",
+      "type": "llm",
+      "title": "Generate Key Questions",
+      "prompt": "Generate 4 specific research questions about {topic}",
+      "variables": {
+        "topic": "LLM agent orchestration frameworks"
+      },
+      "response": "1. What are the core capabilities of each framework?\n2. How do they handle memory and state?\n3. What are the tradeoffs in multi-agent coordination?\n4. Which has the best developer experience?",
+      "status": "success",
+      "latencyMs": 1870,
+      "tokenCount": 542,
+      "children": [
+        {
+          "id": "step-02-1",
+          "type": "tool",
+          "title": "web_search",
+          "content": "",
+          "status": "success",
+          "latencyMs": 1240,
+          "tokenCount": 45,
+          "toolCall": {
+            "name": "web_search",
+            "args": {
+              "query": "best LLM agent frameworks 2024 langchain crewai autogen",
+              "num_results": 15
+            },
+            "output": "Top results include LangGraph, CrewAI docs, AutoGen paper from Microsoft, LlamaIndex agents, and several benchmark comparisons.",
+            "latencyMs": 1240
+          }
+        },
+        {
+          "id": "step-02-2",
+          "type": "observation",
+          "title": "Search completed",
+          "content": "Retrieved 12 high-quality sources covering 4 major frameworks.",
+          "status": "success",
+          "latencyMs": 30
+        }
+      ]
+    },
+    {
+      "id": "step-03",
+      "type": "llm",
+      "title": "Framework Comparison Matrix",
+      "prompt": "Create a comparison table for the following frameworks: {frameworks}",
+      "variables": {
+        "frameworks": ["LangGraph", "CrewAI", "AutoGen", "LlamaIndex"]
+      },
+      "response": "| Framework | Memory | Tool Use | Multi-Agent | DX |\n|-----------|--------|----------|-------------|----|\n| LangGraph | Graph  | Excellent| Good        | Medium |\n...",
+      "status": "success",
+      "latencyMs": 3240,
+      "tokenCount": 1240
+    },
+    {
+      "id": "step-04",
+      "type": "tool",
+      "title": "Deep Dive Research",
+      "content": "Gathering detailed implementation examples",
+      "status": "success",
+      "latencyMs": 4520,
+      "tokenCount": 120,
+      "toolCall": {
+        "name": "browse_page",
+        "args": {
+          "urls": ["https://www.crewai.com", "https://microsoft.github.io/autogen/"],
+          "instructions": "Extract key features, code examples, and limitations"
+        },
+        "output": "CrewAI: role based agents with sequential execution. AutoGen: conversational multi-agent with dynamic group chat. Both support tool calling but differ in orchestration model.",
+        "latencyMs": 4520
+      }
+    },
+    {
+      "id": "step-05",
+      "type": "observation",
+      "title": "Data Aggregation",
+      "content": "Combined data from 8 different sources into structured knowledge base.",
+      "status": "success",
+      "latencyMs": 420,
+      "tokenCount": 18
+    },
+    {
+      "id": "step-06",
+      "type": "llm",
+      "title": "Synthesize Findings",
+      "prompt": "Write an executive summary of the research on {topic} using the following data: {data}",
+      "variables": {
+        "topic": "agent frameworks",
+        "data": "LangGraph offers stateful graphs. CrewAI provides high-level task delegation. AutoGen enables complex conversations."
+      },
+      "response": "After extensive analysis, CrewAI stands out for ease of use while AutoGen excels in complex multi-agent scenarios. LangGraph provides the most control at the cost of complexity.",
+      "status": "success",
+      "latencyMs": 4120,
+      "tokenCount": 2156
+    },
+    {
+      "id": "step-07",
+      "type": "tool",
+      "title": "generate_visualization",
+      "content": "Creating comparison charts",
+      "status": "success",
+      "latencyMs": 980,
+      "tokenCount": 65,
+      "toolCall": {
+        "name": "generate_visualization",
+        "args": {
+          "type": "radar",
+          "metrics": ["ease_of_use", "flexibility", "performance", "community"]
+        },
+        "output": "Visualization saved to ./comparison-radar.png. Radar chart shows CrewAI leading in ease_of_use.",
+        "latencyMs": 980
+      }
+    },
+    {
+      "id": "step-08",
+      "type": "thought",
+      "title": "Identify Strengths and Weaknesses",
+      "content": "LangChain/LangGraph: highly flexible but complex setup. CrewAI: very high level abstractions good for rapid prototyping. AutoGen: best for dynamic conversations but harder to debug.",
+      "status": "success",
+      "latencyMs": 650
+    },
+    {
+      "id": "step-09",
+      "type": "llm",
+      "title": "Write Final Report",
+      "prompt": "Compose the full report based on all previous steps and data collected.",
+      "variables": {},
+      "response": "# AI Agent Framework Landscape 2024\n\n## Executive Summary\nCrewAI, LangGraph and AutoGen each solve different parts of the agent puzzle...\n(Full 2400 word report generated)",
+      "status": "success",
+      "latencyMs": 8750,
+      "tokenCount": 3890,
+      "children": [
+        {
+          "id": "step-09-1",
+          "type": "tool",
+          "title": "export_report",
+          "content": "",
+          "status": "success",
+          "latencyMs": 340,
+          "tokenCount": 12,
+          "toolCall": {
+            "name": "export_report",
+            "args": {
+              "format": "markdown",
+              "output_path": "report.md"
+            },
+            "output": "Report successfully written to disk with embedded visualizations.",
+            "latencyMs": 340
+          }
+        },
+        {
+          "id": "step-09-2",
+          "type": "observation",
+          "title": "User feedback loop",
+          "content": "Report reviewed by human. Minor corrections suggested on section 3.",
+          "status": "success",
+          "latencyMs": 120
+        }
+      ]
+    },
+    {
+      "id": "step-10",
+      "type": "llm",
+      "title": "Self Critique",
+      "prompt": "Critique the above report for accuracy, completeness, and clarity. Suggest improvements.",
+      "variables": {},
+      "response": "The report is comprehensive. However, it could benefit from more concrete code examples and up-to-date benchmark numbers from October 2024.",
+      "status": "success",
+      "latencyMs": 1680,
+      "tokenCount": 630
+    }
+  ],
+  "metadata": {
+    "startedAt": "2024-10-18T10:22:11.432Z",
+    "totalTokens": 15320,
+    "totalCost": 0.0766
+  }
+}
